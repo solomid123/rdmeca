@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {headers} from 'next/headers';
 import {getSiteOrigin} from '../lib/site-origin';
+import SitePreloader from './site-preloader';
 import "./globals.css";
 
 export function generateMetadata(): Metadata {return {
@@ -22,10 +23,15 @@ export default async function RootLayout({
   return (
     <html lang={lang}>
       <head>
+        <link rel="preload" href="/assets/rdmeca-loading.gif" as="image" fetchPriority="high" />
         <link rel="preload" href="/assets/fonts/neue-einstellung-regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/assets/fonts/neue-einstellung-extrabold.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <SitePreloader lang={lang}/>
+        <div id="site-content" className="site-content">{children}</div>
+        <noscript><style>{'.site-preloader{display:none!important}.site-content{visibility:visible!important}html,body{overflow:auto!important}'}</style></noscript>
+      </body>
     </html>
   );
 }
