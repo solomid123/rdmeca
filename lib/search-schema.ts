@@ -22,7 +22,7 @@ export function searchSchema({origin, url, title, description, lang, serviceName
     {
       '@type': 'Organization', '@id': organizationId,
       name: business.name, url: new URL('/', origin).href,
-      logo: new URL('/assets/rdmeca-symbol-color.png', origin).href,
+      logo: new URL('/assets/rdmeca-logo-2026.png', origin).href,
       email: business.email, telephone: business.phone,
       areaServed: {'@type': 'Country', name: 'Morocco'},
     },

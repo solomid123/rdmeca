@@ -9,8 +9,8 @@ export function generateMetadata(): Metadata {return {
   description: "R&D MECA au Maroc : conception mécanique, calcul, industrialisation et maintenance industrielle.",
   metadataBase: new URL(getSiteOrigin()),
   icons: {
-    icon: "/assets/favicon.png",
-    shortcut: "/assets/favicon.png",
+    icon: {url:"/assets/rdmeca-mark-2026.svg",type:"image/svg+xml"},
+    shortcut: "/assets/rdmeca-mark-2026.svg",
   },
 };}
 

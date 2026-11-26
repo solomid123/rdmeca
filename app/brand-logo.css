@@ -1,0 +1,7 @@
+.ag-brand{gap:0}
+.ag-brand img{display:block;width:190px;height:50px;object-fit:contain}
+.ag-hero-brand img{display:block;width:min(360px,76vw);height:auto;max-width:100%;object-fit:contain}
+.footer-brand img{display:block;width:240px;height:auto;max-width:100%;object-fit:contain;margin:0 0 22px}
+.ag-closing img{width:110px;height:92px;object-fit:contain}
+@media(min-width:1025px) and (max-width:1199px){.ag-header-bar{gap:20px;padding-left:32px}.ag-desktop-nav{gap:20px;margin-left:0}.ag-brand img{width:166px;height:auto}}
+@media(max-width:767px){.ag-brand img{width:clamp(120px,40vw,154px);height:auto}.ag-hero-brand img{width:min(320px,80vw)}.footer-brand img{width:220px}.ag-closing img{width:96px;height:80px}}
