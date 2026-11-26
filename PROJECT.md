@@ -6,7 +6,7 @@ No private dashboard or customer workspace is part of the site. Public content r
 
 ## Development and checks
 
-The root layout shows the supplied transparent GIF on a full-screen white overlay on each initial document load. `app/site-preloader.tsx` waits for a full 4,870 ms cycle after image load, page load and web-font readiness before revealing the site. Client-side navigation keeps the root layout and does not replay the loader. Missing images and stalled page resources have a fallback; JavaScript-disabled visitors can access the site through the `noscript` styles.
+The root layout shows the supplied transparent GIF on a full-screen white overlay on each initial document load. The centered animation is capped at 360 CSS pixels and scales down on smaller viewports to avoid enlarging its raster frames. `app/site-preloader.tsx` waits for a full 4,870 ms cycle after image load, page load and web-font readiness before revealing the site. Client-side navigation keeps the root layout and does not replay the loader. Missing images and stalled page resources have a fallback; JavaScript-disabled visitors can access the site through the `noscript` styles.
 
 Use the Sites dependency/build helpers, preserving `sites()` and the Cloudflare Worker entry point. `npm run dev -- --port 4173 --hostname 127.0.0.1` serves the local application. `npm run db:generate` generates schema migrations. Apply each pending migration once locally with Wrangler and `.wrangler/state` as documented in the starter.
 
